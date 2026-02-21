@@ -1,0 +1,30 @@
+nome = input("Digite o seu nome: ")
+
+mov = 0
+saldo = 100
+
+while mov != 3:
+    mov = int(input("1 - Saque | 2 - Depósito | 3 - Sair: "))
+
+    if mov == 3:
+        break
+
+    valor = float(input("Digite o valor da movimentação: "))
+    while valor > 100:
+        print("Maior que 100! Digita de novo.")
+        valor = float(input("Digite o valor da movimentação: "))
+
+    if mov == 1:  
+        if valor > saldo:
+            print("Saldo insuficiente!")
+        else:
+            saldo = saldo - valor
+            print("Saque realizado!")
+            
+    elif mov == 2: 
+        saldo = saldo + valor
+        print("Depósito realizado!")
+
+    print(f"Saldo atual: {saldo:.2f}")
+
+print(f"\nSaldo final: {saldo:.2f}")
